@@ -1,48 +1,70 @@
-# **🏠 SHAREY: A Multi-Agent Shared Housing Assistant**
-*Meal Planning • Chore Coordination • Grocery Automation*
+# SHAREY Assistant
 
-## **Project Overview**
+A starter multi-agent assistant for the SHAREY project.
 
+## What is included
 
-### **Problem Statement** 
-As young adults in new cities, we generally move into shared housing, needing to save costs. Sharing spaces gets exhausting when your housemates are NOT the best organizers or candidates for the 'first time living alone' experience.
-So, how can we build a reliable intelligent system that helps housemates coordinate, track, and automate household chores, groceries, meal planning, and shared errands  in a fair, transparent, and easy way?
+- FastAPI chat endpoint at `/chat`
+- Shared state model for housemates, dietary restrictions, and weekly planning
+- Agent-style workflow for:
+  - meal planning
+  - grocery list generation
+  - chore scheduling
+- Docker support for local deployment
 
-### **Solution**
-SHAREY is a multi-agent AI system designed to help housemates coordinate and automate everyday shared-life tasks; meal planning, groceries, chores, and scheduling. Built using the Google/Kaggle Agent Development Kit (ADK), SHAREY demonstrates how specialized LLM-powered agents can collaborate to produce structured outputs and orchestrate household workflows.
+## Project structure
 
-The system includes three cooperating agents:
+```text
+app/
+  __init__.py
+  main.py
+  config.py
+  state.py
+  models.py
+  agents/
+    meal_planner.py
+    grocery_manager.py
+    chore_scheduler.py
+  tools/
+    recipe_tool.py
+    grocery_tool.py
+    chore_tool.py
+```
 
-**1.  Meal Planner Agent:** 
- Generates weekly meal plans using a lightweight recipe “tool.”
+## Quick start
 
-**2. Grocery Manager Agent:** 
- Converts meal plans into ingredient lists and highlights missing items.
+1. Create a virtual environment:
 
-**3. Chore Scheduler Agent:** 
-Suggests chore rotations based on the week's cooking plan and household roles.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
 
-A simple shared state allows the three agents to work sequentially:
-Meal Plan → Grocery List → Chore Schedule.
+2. Install dependencies:
 
-This project demonstrates multiple key concepts from the Google/Kaggle course including multi-agent systems, custom tools, sequential orchestration, LLM-powered reasoning, state management, and agent deployment.
+```bash
+pip install -r requirements.txt
+```
 
-### **System Architecture**
-1. User provides housemate names + dietary restrictions + week preferences
-2. Meal Planner Agent generates structured plan referencing a local recipe file.
-3. Grocery Manager parses the plan and produces a consolidated ingredient list.
-4. Chore Scheduler distributes chores based on cooking assignments.
-5. The system returns a final structured summary to the user.
+3. Start the app:
 
-### **Key Concepts**
-a. Multi-agent system
-b. Tools
-c. Session & State Management
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
 
-### **Running the agent**
-Open the notebook and run the cells in order.
+4. Test the endpoint:
 
-### **Results**
-* Produces weekly meal plans using recipes
-* Generates grocery list
-* Assigns tasks to housemates.
+```bash
+curl -X POST http://localhost:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "roommates": ["Alex", "Sam", "Jordan"],
+    "dietary_restrictions": ["vegetarian"],
+    "week": "Week 1",
+    "message": "Create a weekly meal and chore plan."
+  }'
+```
+
+## Future upgrade
+
+This scaffold is intentionally simple and local-first. The next step is to connect it to Google Gemini / ADK for real LLM reasoning and tool-calling while keeping the same structure.
